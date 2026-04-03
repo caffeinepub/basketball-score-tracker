@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Page background: #F7F7F8 -> oklch(0.973 0.003 264) */
+    --background: 0.973 0.003 264;
+    /* Primary text: #0F172A -> oklch(0.18 0.03 264) */
+    --foreground: 0.18 0.03 264;
+
+    /* Card: white */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.03 264;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.03 264;
+
+    /* Primary brand navy: #1F2F46 -> oklch(0.265 0.055 252) */
+    --primary: 0.265 0.055 252;
+    --primary-foreground: 0.985 0 0;
+
+    --secondary: 0.94 0.01 264;
+    --secondary-foreground: 0.265 0.055 252;
+
+    --muted: 0.94 0.01 264;
+    --muted-foreground: 0.52 0.02 264;
+
+    /* Orange accent for basketball: #E05A1E -> oklch(0.62 0.18 40) */
+    --accent: 0.62 0.18 40;
+    --accent-foreground: 0.985 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.9 0.01 264;
+    --input: 0.9 0.01 264;
+    --ring: 0.62 0.18 40;
+
+    /* Scoreboard dark: #1F2937 -> oklch(0.235 0.025 264) */
+    --scoreboard: 0.235 0.025 264;
+    --scoreboard-card: 0.19 0.028 264;
+    --scoreboard-border: 0.31 0.03 264;
+
+    /* Score orange: oklch(0.7 0.2 40) */
+    --score-orange: 0.7 0.2 40;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.265 0.055 252;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.265 0.055 252;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "BricolageGrotesque", sans-serif;
+  }
+}
+
+@layer utilities {
+  .scoreboard-bg {
+    background-color: oklch(var(--scoreboard));
+  }
+  .scoreboard-card-bg {
+    background-color: oklch(var(--scoreboard-card));
+  }
+  .scoreboard-border {
+    border-color: oklch(var(--scoreboard-border));
+  }
+  .score-text {
+    color: oklch(var(--score-orange));
+  }
+  .btn-score {
+    @apply transition-transform active:scale-95;
+  }
+  .score-pulse {
+    animation: scorePulse 0.3s ease-out;
+  }
+}
+
+@keyframes scorePulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
